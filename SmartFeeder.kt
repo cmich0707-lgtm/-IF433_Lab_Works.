@@ -41,7 +41,7 @@ fun main() {
         println("Siklus pengecekan dispenser pagi selesai.")
     }
 
-   
+
     runCatching {
         dispenseKibble(
             requestedGram = 30,
@@ -49,3 +49,9 @@ fun main() {
             isJammed = false
         )
     }
+
+        
+        .onSuccess { newStock ->
+            currentKibbleStock = newStock
+            println("Makan sore sukses! Sisa stok kibble: $currentKibbleStock gr")
+        }
