@@ -21,7 +21,7 @@ fun main() {
     var currentKibbleStock = 50
 
 
-    
+
     try {
         currentKibbleStock = dispenseKibble(
             requestedGram = 80,
@@ -34,4 +34,9 @@ fun main() {
         println("Peringatan ke Pemilik: ${e.message}")
     } catch (e: Exception) {
         println("Terjadi kesalahan: ${e.message}")
+    }
+
+   
+    finally {
+        println("Siklus pengecekan dispenser pagi selesai.")
     }
