@@ -75,4 +75,8 @@ fun main() {
     // 8. Inject baris data korup untuk menguji robustness
     File(filePath).appendText("CORRUPT_ID,DOGEUSDT,Hold,XX,YY\n")
 
+    // 9. Load data & hitung total PnL bersih
+    val loadedData = loadTrades(filePath)
+    val totalPnl = loadedData.sumOf { it.pnl }
+
 
