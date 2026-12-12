@@ -14,6 +14,31 @@ data class TradeRecord(
 
 
 // 2. Serialization (Extension Function)
-fun TradeRecord.toCsv(): String {
-    return "$id,$symbol,$type,$margin,$pnl"
+fun fromCsvTrade(line: String): TradeRecord? {
+    if (line.isBlank()) return null
+
+    return try {
+        val parts = line.split(",")
+        if (parts.size != 5) {
+            throw IllegalArgumentException("Jumlah kolom tidak sesuai")
+        }
+
+        val id = parts[0].trim().toInt()
+        val symbol = parts[1].trim()
+        val type = parts[2].trim()
+        val margin = parts[3].trim().toDouble()
+        val pnl = parts[4].trim().toDouble()
+
+        TradeRecord(
+            id = id,
+            symbol = symbol,
+            type = type,
+            margin = margin,
+            pnl = pnl
+        )
+    } catch (e: Exception) {
+        println("(Log) Data korup diabaikan: $line")
+        null
+    }
 }
+
