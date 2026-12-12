@@ -9,3 +9,7 @@ interface Printable {
 interface Scannable {
     fun scan(doc: String): String
 }
+
+class ModernSimplePrinter : Printable {
+    override fun print(doc: String) = println("Printing securely: $doc")
+}
