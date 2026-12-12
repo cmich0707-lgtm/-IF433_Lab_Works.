@@ -15,3 +15,9 @@ class EmailService {
         println("Welcome email -> ${user.email}")
     }
 }
+
+class EmailService {
+    fun sendWelcome(user: User) {
+        println("Welcome email -> ${user.email}")
+    }
+}
