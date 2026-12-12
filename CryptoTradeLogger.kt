@@ -79,4 +79,11 @@ fun main() {
     val loadedData = loadTrades(filePath)
     val totalPnl = loadedData.sumOf { it.pnl }
 
+    // 10. Cetak seluruh entri transaksi valid & ringkasan total PnL
+    println("=== DAFTAR TRANSAKSI VALID ===")
+    loadedData.forEach { trade ->
+        println("ID: ${trade.id} | Symbol: ${trade.symbol} | Type: ${trade.type} | Margin: ${trade.margin} | PnL: ${trade.pnl}")
+    }
+    println("==== TOTAL PnL BERSIH: $totalPnl ====")
+}
 
