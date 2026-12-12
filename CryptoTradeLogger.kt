@@ -42,3 +42,12 @@ fun fromCsvTrade(line: String): TradeRecord? {
     }
 }
 
+// 5. Write System
+fun saveTrades(trades: List<TradeRecord>, path: String) {
+    File(path).printWriter().use { writer ->
+        trades.forEach { trade ->
+            writer.println(trade.toCsv())
+        }
+    }
+}
+
