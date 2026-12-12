@@ -72,4 +72,7 @@ fun main() {
     )
     saveTrades(simulatedTrades, filePath)
 
+    // 8. Inject baris data korup untuk menguji robustness
+    File(filePath).appendText("CORRUPT_ID,DOGEUSDT,Hold,XX,YY\n")
+
 
